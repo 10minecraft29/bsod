@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BloxGet.com — Demo Prop (Not Real)</title>
+<style>
+  :root{
+    --bg:#0f1226;
+    --card:#15162a;
+    --accent:#7c5cff;
+    --muted:#bfc3ff;
+  }
+  html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+  body{background:linear-gradient(180deg,#081029 0%, #0f1226 60%);color:var(--muted);display:flex;align-items:center;justify-content:center;padding:24px;}
+  .container{width:980px;max-width:96%;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));border-radius:14px;padding:28px;box-shadow:0 10px 40px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03);}
+  header{display:flex;align-items:center;gap:16px;margin-bottom:18px;}
+  .logo{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#5aa6ff);display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:18px;}
+  h1{margin:0;font-size:20px;color:white;}
+  .tag{font-size:12px;color:#d7d9ff77;margin-top:4px;}
+  .disclaimer{background:#2b1b40;padding:12px;border-radius:10px;color:#ffdcdc;font-weight:600;margin:14px 0;border:1px solid rgba(255,255,255,0.03);}
+  .main{display:flex;gap:20px;align-items:center;}
+  .card{flex:1;background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);}
+  .balance{font-size:28px;font-weight:700;color:white;margin-bottom:6px;}
+  .small{font-size:13px;color:#c9c9ff80;margin-bottom:12px;}
+  .btn{display:inline-block;background:linear-gradient(90deg,var(--accent),#5aa6ff);padding:12px 18px;border-radius:10px;color:white;font-weight:700;text-decoration:none;cursor:pointer;border:none;outline:none;box-shadow:0 6px 18px rgba(124,92,255,0.18);}
+  .btn:active{transform:translateY(1px);}
+  .controls{display:flex;gap:10px;flex-direction:column;}
+  .spinner{height:120px;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+  .coin{width:84px;height:84px;border-radius:50%;background:conic-gradient(from 180deg at 50% 50%, #ffd36a, #ff8a00 40%, #ffd36a 100%);display:flex;align-items:center;justify-content:center;font-weight:800;color:#2b1b00;box-shadow:0 6px 18px rgba(255,138,0,0.2) inset;}
+  .note{font-size:12px;color:#bdbdfd80;margin-top:8px}
+  footer{margin-top:18px;font-size:12px;color:#a8a9ff66;}
+  /* Confetti */
+  .confetti {pointer-events:none;position:fixed;left:0;top:0;width:100%;height:100%;overflow:hidden;z-index:9999;}
+  /* small mobile adjustments */
+  @media(max-width:720px){.main{flex-direction:column}.controls{flex-direction:row;align-items:center}}
+</style>
+</head>
+<body>
+<div class="container" role="main" aria-labelledby="title">
+  <header>
+    <div class="logo">BG</div>
+    <div>
+      <h1 id="title">BloxGet.com — Demo Prop</h1>
+      <div class="tag">Video prop / UI mockup — NOT a real currency or service</div>
+    </div>
+  </header>
+
+  <div class="disclaimer" role="note">
+    ⚠️ This is a **demo/prop** site for videos and testing only. It does **not** give real currency (Robux) and is **not** affiliated with or impersonating any platform. Do not enter account credentials here.
+  </div>
+
+  <div class="main">
+    <div class="card">
+      <div class="balance" id="balance">BloxCoins: 0</div>
+      <div class="small">Use the button to simulate awarding BloxCoins for your video or stream.</div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn" id="getBtn">Spin for BloxCoins</button>
+        <button class="btn" id="bigWinBtn" style="background:linear-gradient(90deg,#ff6b6b,#ffb86b)">Big Win (Demo)</button>
+        <button class="btn" id="resetBtn" style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)">Reset</button>
+      </div>
+
+      <div style="margin-top:18px;color:#c9c9ff88">
+        <strong>For creators:</strong> This mockup intentionally contains **no** login forms, no real currency, and no links that ask for personal information.
+      </div>
+    </div>
+
+    <div class="card" style="width:300px;">
+      <div class="spinner" aria-hidden="true">
+        <div class="coin" id="coin">0</div>
+        <div class="note">Simulated reward preview</div>
+      </div>
+      <div style="margin-top:6px;font-size:13px;color:#d5d6ffb0">
+        Use on-screen animations and overlays in your video. Do not claim real currency.
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Demo created for video/stream props. BloxGet.com here is fictional. Never share passwords or account codes on mock/demo pages.
+  </footer>
+</div>
+
+<div class="confetti" id="confetti"></div>
+
+<script>
+  // Simple demo behavior: random award, updates UI, simple confetti for wins.
+  const balanceEl = document.getElementById('balance');
+  const coinEl = document.getElementById('coin');
+  const confettiRoot = document.getElementById('confetti');
+  let balance = 0;
+
+  function updateUI(){
+    balanceEl.textContent = 'BloxCoins: ' + balance;
+    coinEl.textContent = (Math.floor(Math.random()*1000)).toString();
+  }
+
+  function spawnConfetti(count=40){
+    confettiRoot.innerHTML = '';
+    for(let i=0;i<count;i++){
+      const el = document.createElement('div');
+      el.style.position='absolute';
+      el.style.left=(Math.random()*100)+'%';
+      el.style.top='-10px';
+      el.style.width=(6+Math.random()*10)+'px';
+      el.style.height=(6+Math.random()*10)+'px';
+      el.style.background = ['#ffd36a','#ff8a00','#7c5cff','#7be0ff','#b6ffb6'][Math.floor(Math.random()*5)];
+      el.style.opacity = 0.95;
+      el.style.transform = `rotate(${Math.random()*360}deg)`;
+      el.style.borderRadius = (Math.random()>0.5? '2px':'50%');
+      el.style.transition = `transform 1600ms cubic-bezier(.2,.8,.2,1), top 1600ms linear, left 1600ms linear, opacity 400ms`;
+      confettiRoot.appendChild(el);
+      // trigger animation
+      setTimeout(()=> {
+        el.style.top = (60 + Math.random()*80) + '%';
+        el.style.left = (Math.random()*100)+'%';
+        el.style.transform = `rotate(${(Math.random()*720-360)}deg) translateY(10px)`;
+        el.style.opacity = 1;
+      }, 10);
+      // fade out later
+      setTimeout(()=> el.style.opacity = 0, 1500 + Math.random()*500);
+    }
+    setTimeout(()=> confettiRoot.innerHTML = '', 2200);
+  }
+
+  document.getElementById('getBtn').addEventListener('click', ()=>{
+    // simulate spinner & award
+    const award = Math.floor(Math.random()*500) + 10; // 10 - 509
+    coinEl.textContent = '...';
+    setTimeout(()=> {
+      coinEl.textContent = award;
+      balance += award;
+      updateUI();
+      if(award > 300) spawnConfetti(70);
+      else if(award > 150) spawnConfetti(35);
+    }, 800);
+  });
+
+  document.getElementById('bigWinBtn').addEventListener('click', ()=>{
+    const award = 10000;
+    coinEl.textContent = '...';
+    setTimeout(()=> {
+      coinEl.textContent = award;
+      balance += award;
+      updateUI();
+      spawnConfetti(120);
+    }, 700);
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', ()=>{
+    balance = 0;
+    updateUI();
+  });
+
+  // initial UI
+  updateUI();
+</script>
+</body>
+</html>
