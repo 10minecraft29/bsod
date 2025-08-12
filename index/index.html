@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blue Screen of Death</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background: #0078d7;
+      color: #fff;
+      font-family: "Segoe UI", "Arial", sans-serif;
+      width: 100%;
+      overflow: hidden;
+    }
+    .container {
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .big-emoji {
+      font-size: 7em;
+      margin-bottom: 20px;
+    }
+    .error-text {
+      font-size: 1.7em;
+      max-width: 700px;
+      text-align: left;
+      margin: 0 auto 30px auto;
+      line-height: 1.4em;
+    }
+    .code {
+      font-size: 1.2em;
+      background: rgba(255,255,255,0.1);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: "Consolas", "Courier New", monospace;
+      margin-bottom: 30px;
+    }
+    .qr {
+      margin-top: 30px;
+    }
+    @media (max-width: 700px) {
+      .big-emoji { font-size: 4em; }
+      .error-text { font-size: 1em; }
+      .code { font-size: 0.9em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="bsod">
+    <div class="big-emoji">:(</div>
+    <div class="error-text">
+      Your PC ran into a problem and needs to restart.<br>
+      We’re just collecting some error info, and then we’ll restart for you.<br><br>
+      <span>For more information about this issue and possible fixes, visit <a href="https://www.windows.com/stopcode" style="color:#fff;text-decoration:underline;">https://www.windows.com/stopcode</a></span>
+    </div>
+    <div class="code">
+      Stop Code: CRITICAL_FAILURE<br>
+      <span style="font-size:0.85em;">If you call a support person, give them this info:<br>
+      Error Info: Boot_Sector_Error</span>
+    </div>
+    <div class="qr">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/QRCode_StopCode.png" alt="QR code" width="120" height="120">
+    </div>
+  </div>
+  <script>
+    // Try to enter fullscreen on load
+    function goFullscreen() {
+      const elem = document.documentElement;
+      if (elem.requestFullscreen) {
+        elem.requestFullscreen();
+      } else if (elem.mozRequestFullScreen) { // Firefox
+        elem.mozRequestFullScreen();
+      } else if (elem.webkitRequestFullscreen) { // Chrome, Safari, Opera
+        elem.webkitRequestFullscreen();
+      } else if (elem.msRequestFullscreen) { // IE/Edge
+        elem.msRequestFullscreen();
+      }
+    }
+
+    // Some browsers require a user gesture; try both immediately and on click/touch
+    window.addEventListener('load', goFullscreen);
+    document.addEventListener('click', goFullscreen);
+    document.addEventListener('touchstart', goFullscreen);
+  </script>
+</body>
+</html>
